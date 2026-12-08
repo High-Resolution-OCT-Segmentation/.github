@@ -44,46 +44,14 @@ OCT image folders
 
 The recommended research workflow is **HROCT Inference → Annotation Framework → ETDRS & QAF Analysis**. For automated processing, inference results can also be passed directly from **HROCT Inference → ETDRS & QAF Analysis**. No separate export is required: the applications exchange data through the files stored alongside the OCT images.
 
-| Step | Application | Repository | Windows | Linux | macOS |
-| --- | --- | --- | --- | --- | --- |
-| 1. Segmentation | HROCT Inference | [HROCTInferenceApp](https://github.com/High-Resolution-OCT-Segmentation/HROCTInferenceApp) | Self-build: CPU or NVIDIA GPU | Self-build: NVIDIA GPU with CPU fallback | Self-build: CPU |
-| 2. Review and correction | Annotation Framework | [AnnotationFramework](https://github.com/High-Resolution-OCT-Segmentation/AnnotationFramework) | Release download or self-build | Release download or self-build | Self-build |
-| 3. Quantitative analysis | ETDRS & QAF Analysis | [ETDRS_QAF_App](https://github.com/High-Resolution-OCT-Segmentation/ETDRS_QAF_App) | Release download or self-build | Release download or self-build | Self-build |
+| Step | Application | Repository |
+| --- | --- | --- |
+| 1. Segmentation | HROCT Inference | [HROCTInferenceApp](https://github.com/High-Resolution-OCT-Segmentation/HROCTInferenceApp) |
+| 2. Review and correction | Annotation Framework | [AnnotationFramework](https://github.com/High-Resolution-OCT-Segmentation/AnnotationFramework) |
+| 3. Quantitative analysis | ETDRS & QAF Analysis | [ETDRS_QAF_App](https://github.com/High-Resolution-OCT-Segmentation/ETDRS_QAF_App) |
 
-## Windows and Linux downloads
-
-- [Annotation Framework releases](https://github.com/High-Resolution-OCT-Segmentation/AnnotationFramework/releases/latest) provide the Windows `.exe` and Linux executable.
-- [ETDRS & QAF Analysis releases](https://github.com/High-Resolution-OCT-Segmentation/ETDRS_QAF_App/releases/latest) provide the Windows `.exe` and Linux executable.
-- HROCT Inference must be built locally. Its packaged model and runtime files exceed GitHub's per-file release-asset limit, so the repository provides one-command Windows, Linux, and macOS build scripts instead of downloadable binaries.
-
-## Install an application — one copy-and-paste block
-
-There is no separate manual Python, Git, Git LFS, or GitHub CLI setup anymore.
-Choose an application below, select the block for Windows, macOS, or
-Ubuntu/Debian, copy the **entire single block**, and paste it once into
-PowerShell or Terminal. That block installs every missing prerequisite,
-opens the one-time GitHub member sign-in automatically, clones or updates the
-private repository, builds and verifies the app, and opens the folder containing
-the finished clickable application. No personal access token is created or used.
-
-Requirements are a 64-bit computer, an internet connection, organization
-membership with repository read access, and at least 10 GB of free disk space.
-The first GitHub sign-in is unavoidable for a private repository, but it is
-started automatically and requires no terminal password. Later updates use the
-stored login without asking again.
-
-### Choose an application
-
-Each linked README contains exactly one self-contained copy-and-paste block per
-operating system:
-
-- [Install or update HROCT Inference](https://github.com/High-Resolution-OCT-Segmentation/HROCTInferenceApp#install-or-update-with-one-copy-and-paste-block)
-- [Install or update Annotation Framework](https://github.com/High-Resolution-OCT-Segmentation/AnnotationFramework#install-or-update-with-one-copy-and-paste-block)
-- [Install or update ETDRS & QAF Analysis](https://github.com/High-Resolution-OCT-Segmentation/ETDRS_QAF_App#install-or-update-with-one-copy-and-paste-block)
-
-Build on the target operating system: Windows apps on Windows, Linux apps on Linux, and macOS apps on macOS. WSL can create a Linux file, but that file must be opened from a graphical Linux desktop, not from Windows PowerShell.
-
-Every application processes research data locally. Project-specific requirements, launch commands, build commands, and output locations are documented in the linked README.
+Every application processes research data locally. Environment setup, repository
+access, installation, and packaging are managed by the respective project users.
 
 > **Research software:** These applications are not certified medical devices. Qualified investigators must review segmentation boundaries, foveal landmarks, QC coverage, and quantitative outputs before scientific or clinical interpretation.
 
