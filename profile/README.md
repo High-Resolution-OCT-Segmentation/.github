@@ -56,66 +56,30 @@ The recommended research workflow is **HROCT Inference → Annotation Framework 
 - [ETDRS & QAF Analysis releases](https://github.com/High-Resolution-OCT-Segmentation/ETDRS_QAF_App/releases/latest) provide the Windows `.exe` and Linux executable.
 - HROCT Inference must be built locally. Its packaged model and runtime files exceed GitHub's per-file release-asset limit, so the repository provides one-command Windows, Linux, and macOS build scripts instead of downloadable binaries.
 
-## Before the first build
+## Install an application — one copy-and-paste block
 
-Annotation Framework and ETDRS & QAF Analysis can be downloaded above or rebuilt locally. HROCT Inference must be built locally because its packaged files are too large for GitHub Releases. For a local build, the user installs Python and Git once, copies one command block from the selected repository, waits for the build to finish, and then opens the finished app by double-clicking it. No Python command is needed during normal use.
+There is no separate manual Python, Git, Git LFS, or GitHub CLI setup anymore.
+Choose an application below, select the block for Windows, macOS, or
+Ubuntu/Debian, copy the **entire single block**, and paste it once into
+PowerShell or Terminal. That block installs every missing prerequisite,
+opens the one-time GitHub member sign-in automatically, clones or updates the
+private repository, builds and verifies the app, and opens the folder containing
+the finished clickable application. No personal access token is created or used.
 
-Use a 64-bit computer, an internet connection, and at least 10 GB of free disk space. Python 3.11 is the shared recommended version. Each application is installed into its own virtual environment, so it does not modify other Python projects.
+Requirements are a 64-bit computer, an internet connection, organization
+membership with repository read access, and at least 10 GB of free disk space.
+The first GitHub sign-in is unavoidable for a private repository, but it is
+started automatically and requires no terminal password. Later updates use the
+stored login without asking again.
 
-### Windows 10 or 11
+### Choose an application
 
-1. Download and install the appropriate [Python 3.11.9 installer from Python.org](https://www.python.org/downloads/release/python-3119/) (normally **Windows installer (64-bit)**). Enable **Add Python to PATH** if the installer offers that option.
-2. Download and install [Git for Windows](https://git-scm.com/install/windows) with its default options.
-3. Close the installers. Open the Windows Start menu, type **PowerShell**, and open **Windows PowerShell**.
-4. Paste these verification commands:
+Each linked README contains exactly one self-contained copy-and-paste block per
+operating system:
 
-```powershell
-py -3.11 --version
-git --version
-```
-
-Both commands must print a version. Do not continue if either command says that it is not recognized; close and reopen PowerShell first, then repair the corresponding installation if necessary.
-
-### Ubuntu or Debian Linux
-
-1. Open **Terminal** from the application menu or press `Ctrl+Alt+T`.
-2. Paste:
-
-```bash
-sudo apt update
-sudo apt install -y git python3 python3-venv python3-pip build-essential
-python3 --version
-git --version
-```
-
-The Linux build scripts create their own virtual environments and install the remaining dependencies automatically. A graphical Linux desktop and the Qt/XCB runtime libraries listed in the relevant project README are required to launch the applications.
-
-### macOS
-
-1. Download and install the [Python 3.11.9 macOS 64-bit universal2 installer from Python.org](https://www.python.org/downloads/release/python-3119/).
-2. Press `Command+Space`, type **Terminal**, and press Return.
-3. Install Apple's command-line tools, which include Git:
-
-```bash
-xcode-select --install
-```
-
-4. After the installer finishes, close and reopen Terminal, then verify:
-
-```bash
-python3 --version
-git --version
-```
-
-The repository-specific commands build a clickable `.app` on the Mac itself. HROCT Inference uses its CPU edition on macOS. PyInstaller cannot create a macOS app from Windows or Linux.
-
-### Choose and build an application
-
-Choose one application below. Each linked section contains one complete command block for Windows and one for Ubuntu/Debian Linux. Copy the complete block into PowerShell or Terminal. The build script performs the technical setup automatically and opens the folder containing the finished, clickable application.
-
-- [Build HROCT Inference](https://github.com/High-Resolution-OCT-Segmentation/HROCTInferenceApp#build-the-app)
-- [Build Annotation Framework](https://github.com/High-Resolution-OCT-Segmentation/AnnotationFramework#build-the-app-yourself)
-- [Build ETDRS & QAF Analysis](https://github.com/High-Resolution-OCT-Segmentation/ETDRS_QAF_App#build-the-app-yourself)
+- [Install or update HROCT Inference](https://github.com/High-Resolution-OCT-Segmentation/HROCTInferenceApp#install-or-update-with-one-copy-and-paste-block)
+- [Install or update Annotation Framework](https://github.com/High-Resolution-OCT-Segmentation/AnnotationFramework#install-or-update-with-one-copy-and-paste-block)
+- [Install or update ETDRS & QAF Analysis](https://github.com/High-Resolution-OCT-Segmentation/ETDRS_QAF_App#install-or-update-with-one-copy-and-paste-block)
 
 Build on the target operating system: Windows apps on Windows, Linux apps on Linux, and macOS apps on macOS. WSL can create a Linux file, but that file must be opened from a graphical Linux desktop, not from Windows PowerShell.
 
